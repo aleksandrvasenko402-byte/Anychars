@@ -438,9 +438,9 @@ jobs:
 
       - name: Build APK
         run: gradle assembleDebug --no-daemon
-
-      - name: Upload APK
+        - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AnyChars-APK
-          path: app/build/outputs/apk/debug/app-debug.apkapk
+          path: "**/*.apk"
+          if-no-files-found: error
